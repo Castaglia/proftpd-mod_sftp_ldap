@@ -1,6 +1,6 @@
 /*
  * ProFTPD: mod_sftp_ldap keys
- * Copyright (c) 2010-2023 TJ Saunders
+ * Copyright (c) 2010-2026 TJ Saunders
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,8 +13,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307, USA.
+ * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
  * As a special exemption, the respective copyright holders give permission
  * to link this program with OpenSSL, and distribute the resulting
@@ -484,6 +483,11 @@ int sftp_ldap_keys_parse_rfc4716(pool *p, char **blob, size_t *bloblen,
         line = get_line(p, blob, bloblen);
       }
     }
+  }
+
+  if (bio != NULL) {
+    BIO_free_all(bio);
+    bio = NULL;
   }
 
   /* Provide a default errno value if necessary. */
